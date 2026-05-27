@@ -3,12 +3,12 @@
 namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
-
+use App\Models\employee;
 class employeeController extends Controller
 {
     public function index()
     {
-        $employee = \App\Models\employee::all();
+        $employee = employee::all();
         return view('employee.index', compact('employee'));
     }
 
@@ -28,13 +28,13 @@ class employeeController extends Controller
                'address' => 'required',
         ]);
 
-        \App\Models\employee::create($request->all());
+        employee::create($request->all());
 
         return redirect()->route('employee.index')->with('success', 'Employee created successfully.');
     }
     public function edit($id)
     {
-        $employee = \App\Models\employee::findOrFail($id);
+        $employee = employee::findOrFail($id);
         return view('employee.edit', compact('employee'));
     }
     public function update(Request $request, $id)
@@ -48,21 +48,21 @@ class employeeController extends Controller
                'address' => 'required',
         ]);
 
-        $employee = \App\Models\employee::findOrFail($id);
+        $employee = employee::findOrFail($id);
         $employee->update($request->all());
 
         return redirect()->route('employee.index')->with('success', 'Employee updated successfully.');
     }
     public function destroy($id)
     {
-        $employee = \App\Models\employee::findOrFail($id);
+        $employee = employee::findOrFail($id);
         $employee->delete();
 
         return redirect()->route('employee.index')->with('success', 'Employee deleted successfully.');
     }
     public function show($id)
     {
-        $employee = \App\Models\employee::findOrFail($id);
+        $employee = employee::findOrFail($id);
         return view('employee.show', compact('employee'));
     }
 }
